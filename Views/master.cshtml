@@ -8,15 +8,22 @@
 
 <head>
 	<link rel="stylesheet" href="/css/main.css" />
+	<link rel="stylesheet" href="/css/header.css" />
 </head>
 
 <body>
-	<header>header
-		<nav>nav</nav>
+	<a href="#main-content" class="skip-link">
+		Skip to main content
+	</a>
+	<header>
+		<a class="logo" href="/">
+			<img src={logoSrc} alt="Go to home page" />
+		</a>
+		@await Html.PartialAsync("Navigation")
 	</header>
-<main>
-	@RenderBody()
-</main>
+	<main>
+		@RenderBody()
+	</main>
 	<footer>footer</footer>
 
 </body>
