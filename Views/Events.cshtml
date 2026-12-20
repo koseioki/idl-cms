@@ -1,0 +1,31 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Events>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+	Layout = "master.cshtml";
+}
+
+@{
+	var arrangements = Model.Children();
+}
+
+<h1>Events</h1>
+
+@foreach (var events in arrangements)
+{
+	<div class="arrangement-item">
+		<a href="@events.Url()"><h2>@events.Name</h2></a>
+		@* <p>@events.Value("author") (@events.Value("year"))</p> *@
+		
+		
+		@* render thumbnail (cropped with "Resource Thumbnail") here *@
+		@* @{
+			var thumbnail = events.Value<IPublishedContent>("thumbnail");
+			if (thumbnail != null)
+			{
+				<img src="@thumbnail.Url()" alt="@thumbnail.Name" />
+			}
+		} *@
+
+	</div>
+}
