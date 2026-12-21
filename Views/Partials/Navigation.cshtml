@@ -13,10 +13,12 @@
     It also highlights the current active page/section in the navigation with the CSS class "current".
 *@
 
-<!-- @{ var selection = Model.Root(DocumentNavigationQueryService, PublishedStatusFilteringService).Children(DocumentNavigationQueryService, PublishedStatusFilteringService).Where(x => x.IsVisible(PublishedValueFallback)).ToArray(); }
+@{ var selection = Model.Root(DocumentNavigationQueryService, PublishedStatusFilteringService).Children(DocumentNavigationQueryService, PublishedStatusFilteringService).Where(x => x.IsVisible(PublishedValueFallback)).ToArray(); }
 
 @if (selection.Length > 0)
 {
+
+    <nav aria-label="Main menu" class="header-nav">
     <ul>
         @foreach (var item in selection)
         {
@@ -25,26 +27,7 @@
             </li>
         }
     </ul>
+    </nav>
 
 
-} -->
-
-  <nav aria-label="Main menu" class="header-nav">
-          <ul>
-            <li>
-              <a href="/about">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="/library">
-                Library
-              </a>
-            </li>
-            <li>
-              <a href="/events">
-                Events
-              </a>
-            </li>
-          </ul>
-        </nav>
+} 

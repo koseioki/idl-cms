@@ -14,18 +14,52 @@
 @foreach (var resource in resources)
 {
 	<div class="resource-item">
-		<a href="@resource.Url()"><h2>@resource.Name</h2></a>
+		<a href="@resource.Url()">
+			<h2>@resource.Name</h2>
+		</a>
+		
 		<p>@resource.Value("author") (@resource.Value("year"))</p>
 		
 		
-		@* render thumbnail (cropped with "Resource Thumbnail") here *@
+		@* render thumbnail (cropped with "square") here *@
 		@{
-			var thumbnail = resource.Value<IPublishedContent>("thumbnail");
+			IPublishedContent thumbnail = resource.Value<IPublishedContent>("thumbnail");
 			if (thumbnail != null)
 			{
-				<img src="@thumbnail.Url()" alt="@thumbnail.Name" />
+			
+				<img src="@thumbnail.GetCropUrl()" alt="@resource.Name" />
+			}
+			}
+
+		@* Show the selected resource format as a list (format is checkbox) *@
+		@{
+			var formats = resource.Value<IEnumerable<string>>("format");
+			if (formats != null && formats.Any())
+			{
+				
+				<ul>
+					@foreach (var format in formats)
+					{
+						<li>@format</li>
+					}
+				</ul>
 			}
 		}
+
+		@* Show the selected resource category as a list (category is checkbox) *@
+		@{
+			var categories = resource.Value<IEnumerable<string>>("category");
+			if (categories != null && categories.Any())
+			{
+				<ul>
+					@foreach (var category in categories)
+					{
+						<li>@category</li>
+					}
+				</ul>
+			}
+		}
+
 
 	</div>
 }
