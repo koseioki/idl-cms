@@ -1,0 +1,54 @@
+﻿@model IPublishedContent
+
+<article class="book-card">
+
+
+		<a href="@Model.Url()">
+			<h2>@Model.Name</h2>
+		</a>
+		
+		<p>@Model.Value("author") (@Model.Value("year"))</p>
+		
+		
+		@* render thumbnail (cropped with "square") here *@
+		@{
+			IPublishedContent thumbnail = Model.Value<IPublishedContent>("thumbnail");
+			if (thumbnail != null)
+			{
+			
+				<img src="@thumbnail.GetCropUrl()" alt="@Model.Name" />
+			}
+			}
+
+		@* Show the selected resource format as a list (format is checkbox) *@
+		@{
+			var formats = Model.Value<IEnumerable<string>>("format");
+			if (formats != null && formats.Any())
+			{
+				
+				<ul>
+					@foreach (var format in formats)
+					{
+						<li>@format</li>
+					}
+				</ul>
+			}
+		}
+
+		@* Show the selected resource category as a list (category is checkbox) *@
+		@{
+			var categories = Model.Value<IEnumerable<string>>("category");
+			if (categories != null && categories.Any())
+			{
+				<ul>
+					@foreach (var category in categories)
+					{
+						<li>@category</li>
+					}
+				</ul>
+			}
+		}
+
+
+
+</article>

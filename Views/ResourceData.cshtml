@@ -1,0 +1,21 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+
+@{
+	Layout = "master.cshtml";
+}
+
+<h1>@Model.Name</h1>
+<p>@Model.Value("author") (@Model.Value("year"))</p>
+
+	@{
+			IPublishedContent thumbnail = Model.Value<IPublishedContent>("thumbnail");
+			if (thumbnail != null)
+			{
+			
+				<img src="@thumbnail.GetCropUrl()" alt="@Model.Name" />
+				
+			}
+			}
+			
